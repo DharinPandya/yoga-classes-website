@@ -1,6 +1,6 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const S = { name: "Yoga Classes", phone: "", email: "", address: "", whatsapp: "", instagram: "", youtube: "", facebook: "", show_empty: "yes", ...window.SITE };
+  const S = { name: "Yoga Classes", phone: "", email: "", address: "", whatsapp: "", instagram: "", youtube: "", facebook: "", ...window.SITE };
   const api = S.supabaseUrl + "/rest/v1/", PHOTOS = {};
   const still = matchMedia("(prefers-reduced-motion:reduce)");
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -23,24 +23,25 @@
     <option value="4,0,4,0">Even breath: in 4, out 4</option><option value="4,0,6,0">Longer exhale: in 4, out 6</option><option value="4,4,4,4">Box breath: 4, 4, 4, 4</option></select><button class="btn" id="pace">Start</button></div></div>`;
   $("#groups").innerHTML = GROUPS.map(g => `<section class="group" id="${g.id}"><div class="group-head"><h2>${g.title}</h2><p>${g.intro}</p></div>${g.classes.map(c => `
     <article class="class" id="${idOf(c)}"><div class="class-body"><div class="figure" data-fig="${c.slug}">${figureSVG()}</div><div>
-      ${c.solo ? "" : `<h3>${c.name}</h3>`}<p class="hindi" lang="hi">${c.hindi}</p><p>${c.text}</p><ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>${c.pacer ? pacer : ""}
-      <button class="link" data-enquire data-class="${c.name}">Enquire about ${c.name}</button></div></div>${c.limbs ? `<div class="limbs"><h3>The eight limbs of yoga</h3><ol>${LIMBS.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join("")}</ol></div>` : ""}<div class="strip-slot" data-strip="${c.slug}"></div></article>`).join("")}</section>`).join("");
+      ${c.solo ? "" : `<h3>${c.name}</h3>`}${c.hindi ? `<p class="hindi" lang="hi">${c.hindi}</p>` : ""}<p>${c.text}</p><ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>${c.pacer ? pacer : ""}
+      <button class="link" data-enquire data-class="${c.name}">Enquire about ${c.name}</button></div></div><div class="strip-slot" data-strip="${c.slug}"></div></article>`).join("")}</section>`).join("");
   $$("[data-fig]").forEach(e => startFigure(e, e.dataset.fig));
 
-  // Photo strips: 50 spaces each, drifting sideways. Swipe, drag or use the buttons.
+  // Photo strips: only uploaded photos show. A strip drifts when its photos are wider than the screen. Swipe, drag or use the buttons.
   function strip(c) {
-    const have = (PHOTOS[c.slug] || []).slice(0, 50), n = S.show_empty !== "no" ? 50 : have.length;
+    const have = (PHOTOS[c.slug] || []).slice(0, 50), n = have.length;
     if (!n) return "";
-    const one = dup => Array.from({ length: n }, (_, i) => have[i]
-      ? `<button class="shot" ${dup ? 'tabindex="-1" aria-hidden="true"' : `aria-label="Open photo: ${esc(have[i].caption || c.name + " " + (i+1))}"`}><img loading="lazy" alt="" src="${esc(have[i].url)}"></button>`
-      : `<div class="shot" aria-hidden="true">Photo ${i+1}</div>`).join("");
-    return `<div class="strip-wrap"><div class="strip" role="region" aria-label="${c.name} photos" tabindex="0">${one(0)}${n > 7 ? one(1) : ""}</div>
+    const one = have.map((p, i) => `<button class="shot" aria-label="Open photo: ${esc(p.caption || c.name + " " + (i+1))}"><img loading="lazy" alt="" src="${esc(p.url)}"></button>`).join("");
+    return `<div class="strip-wrap"><div class="strip" role="region" aria-label="${c.name} photos" tabindex="0">${one}</div>
       <div class="strip-ctl"><button data-go="-1" aria-label="Previous photos"><span aria-hidden="true">❮</span></button><button data-pause aria-label="Pause photos"></button><button data-go="1" aria-label="Next photos"><span aria-hidden="true">❯</span></button></div></div>`;
   }
   const strips = [];
   const setup = (w, i) => {
     const el = $(".strip", w), o = { el, dir: i % 2 ? -1 : 1, on: false, hold: 0, stop: still.matches, x: 0 }, btn = $("[data-pause]", w);
-    const wrap = o.wrap = () => { const kids = el.children, m = kids.length / 2; return kids.length > 14 ? kids[m].offsetLeft - kids[0].offsetLeft : 0; };
+    const first = [...el.children], loop = el.scrollWidth > el.clientWidth + 1;
+    if (loop) first.forEach(k => { const d = k.cloneNode(true); d.tabIndex = -1; d.setAttribute("aria-hidden", "true"); el.append(d); });
+    else { w.classList.add("few"); el.removeAttribute("tabindex"); }
+    const wrap = o.wrap = () => loop ? el.children[first.length].offsetLeft - first[0].offsetLeft : 0;
     const show = () => { btn.innerHTML = `<span class="${o.stop ? "ic-play" : "ic-pause"}" aria-hidden="true"></span>`; btn.setAttribute("aria-label", o.stop ? "Play photos" : "Pause photos"); };
     show();
     const hold = ms => o.hold = performance.now() + ms;
@@ -109,12 +110,12 @@
       view(n, v.format === "reel"); };
   };
 
-  drawDetails(); drawStrips();
+  drawDetails();
   const get = q => fetch(api + q, { headers: { apikey: S.supabaseKey } }).then(r => r.ok ? r.json() : []).catch(() => []);
   const ready = Promise.all([get("settings?select=key,value"), get("photos?select=category,url,caption&order=created_at"), get("videos?select=*&order=created_at.desc")]).then(([st, ph, vi]) => {
     st.forEach(x => { if (x.key !== "name" || x.value) S[x.key] = x.key.startsWith("supabase") ? S[x.key] : x.value; });
     ph.forEach(x => (PHOTOS[x.category] ||= []).push(x));
-    drawDetails(); if (ph.length || S.show_empty === "no") drawStrips(); drawVideos(vi);
+    drawDetails(); drawStrips(); drawVideos(vi);
   });
 
   // Enquiry pop-up

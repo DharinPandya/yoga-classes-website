@@ -51,7 +51,7 @@ button,a.b{display:inline-block;background:#8f4559;color:#fff;border:1px solid #
 
   <section class="card">
     <h2>Photos</h2>
-    <p class="hint">Choose a category, then select many photos at once. Each category holds up to 50. Photos are resized so the website stays fast.</p>
+    <p class="hint">Choose a category, then select many photos at once. Each category holds up to 50, and only the photos you upload show on the website. Photos are resized so the website stays fast.</p>
     <div class="row">
       <div><label for="cat">Category</label><select id="cat"></select></div>
       <div><label for="files">Photos</label><input id="files" type="file" accept="image/*" multiple></div>
@@ -91,15 +91,14 @@ button,a.b{display:inline-block;background:#8f4559;color:#fff;border:1px solid #
       <div><label for="s-youtube">YouTube link</label><input id="s-youtube" name="youtube" type="url" placeholder="https://"></div>
       <div><label for="s-facebook">Facebook link</label><input id="s-facebook" name="facebook" type="url" placeholder="https://"></div>
     </div>
-    <label><input id="s-empty" type="checkbox">Show empty photo spaces on the website</label>
     <p style="margin-top:12px"><button>Save details</button></p>
     <div class="msg" id="sMsg" role="status"></div>
   </form>
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=3"></script>
-<script src="js/classes.js?v=3"></script>
-<script src="js/admin.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/classes.js?v=4"></script>
+<script src="js/admin.js?v=4"></script>
 </body>
 </html>

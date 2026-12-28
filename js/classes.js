@@ -18,12 +18,9 @@ window.GROUPS = [
     { slug: "breathing-exercises", name: "Breathing Exercises", hindi: "श्वास अभ्यास", text: "Short, simple exercises for daily life. Try one here: choose a rhythm, press start and follow the circle. Stop if you feel dizzy.", points: ["Belly and full yogic breathing", "Even and longer-exhale rhythms", "Five minutes is enough"], pacer: true }
   ]},
   { id: "philosophy", title: "Yoga Philosophy", menu: "Philosophy", intro: "Yoga is more than postures. These sessions introduce the ideas behind the practice, and how to use them in daily life.", classes: [
-    { slug: "yoga-philosophy", name: "Yoga Philosophy", solo: true, hindi: "योग दर्शन", text: "Read and discuss the classic texts in simple language, with time for your questions. No background in Sanskrit is needed.", points: ["The Yoga Sutras of Patanjali", "Yoga in the Bhagavad Gita", "The paths of karma, bhakti, jnana and raja yoga"], limbs: true }
+    { slug: "yoga-philosophy", name: "Yoga Philosophy", solo: true, text: "Read and discuss the classic texts in simple language, with time for your questions.", points: ["The Yoga Sutras of Patanjali", "Yoga in the Bhagavad Gita", "The paths of karma, bhakti, jnana and raja yoga"] }
   ]},
   { id: "mantra", title: "Mantra Chanting", menu: "Mantra Chanting", intro: "Sound, breath and attention brought together. Chant along with your teacher, line by line.", classes: [
-    { slug: "mantra-chanting", name: "Mantra Chanting", solo: true, hindi: "मंत्र जप", text: "Learn the pronunciation, rhythm and meaning of each mantra, then practise it aloud, softly and in silence. Everyone can join, and you do not need a singing voice.", points: ["Om chanting", "Gayatri Mantra and Shanti mantras", "Japa, repetition with a mala"] }
+    { slug: "mantra-chanting", name: "Mantra Chanting", solo: true, hindi: "मंत्र", text: "Learn the pronunciation, rhythm and meaning of each mantra, then practise it aloud, softly and in silence.", points: ["Om chanting", "Gayatri Mantra and Shanti mantras", "Japa, repetition with a mala"] }
   ]}
 ];
-
-// The eight limbs of yoga, shown in the philosophy section.
-window.LIMBS = [["Yama", "how we treat others"], ["Niyama", "how we treat ourselves"], ["Asana", "steady, comfortable posture"], ["Pranayama", "guiding the breath"], ["Pratyahara", "turning the senses inward"], ["Dharana", "concentration"], ["Dhyana", "meditation"], ["Samadhi", "complete absorption"]];

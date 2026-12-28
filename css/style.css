@@ -102,5 +102,4 @@ dialog[open]{animation:open .45s ease-out}@keyframes open{from{opacity:0;transfo
 [hidden]{display:none!important}
 #philosophy{background:#f4ecd0;--d:#94783a;--l:#fbf7e8}#mantra{background:#f6e2d8;--d:#ad6f55;--l:#fcf3ee}
 .book{fill:#fff;stroke:var(--d);stroke-width:4;stroke-linejoin:round}.om{fill:var(--d);font-family:Kurale,Mukta,serif}
-.limbs{padding:48px clamp(16px,6vw,96px) 8px}.limbs ol{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 32px;padding:0;margin:0;counter-reset:l;list-style:none}.limbs li{counter-increment:l;border-top:2px solid var(--d);padding-top:10px}.limbs b{display:block;font:22px/1.3 var(--head)}.limbs b::before{content:counter(l) ". "}
-@media(max-width:760px){.limbs ol{grid-template-columns:1fr 1fr}}
+.few .strip{padding-inline:clamp(16px,6vw,96px)}.few .strip-ctl{display:none}

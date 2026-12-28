@@ -128,12 +128,12 @@
     const { data, error } = await sb.from("settings").select("*");
     if (error) { $("sMsg").textContent = "Could not load details: " + error.message; return; }
     const m = Object.fromEntries(data.map(x => [x.key, x.value]));
-    fields.forEach(f => f.value = m[f.name] || ""); $("s-empty").checked = m.show_empty !== "no";
+    fields.forEach(f => f.value = m[f.name] || "");
   }
   $("details").onsubmit = async e => {
     e.preventDefault();
     if (["instagram", "youtube", "facebook"].some(k => { const v = $("s-" + k).value.trim(); return v && !v.startsWith("https://"); })) { $("sMsg").textContent = "Links must start with https://"; return; }
-    const { error } = await sb.from("settings").upsert([...fields.map(f => ({ key: f.name, value: f.value.trim() })), { key: "show_empty", value: $("s-empty").checked ? "yes" : "no" }]);
+    const { error } = await sb.from("settings").upsert(fields.map(f => ({ key: f.name, value: f.value.trim() })));
     $("sMsg").textContent = error ? "Not saved: " + error.message : "Details saved. The website now shows them.";
   };
 
