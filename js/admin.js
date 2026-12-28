@@ -20,7 +20,7 @@
       if (!admin) { $("loginMsg").textContent = error ? "Error: " + error.message : `${session.user.email} is not set as the admin of this website yet.`; await sb.auth.signOut(); }
     }
     $("login").hidden = admin; $("app").hidden = !admin;
-    if (admin && !shown) { shown = true; loadEnq(true); loadPhotos(); loadVideos(); loadDetails(); }
+    if (admin && !shown) { shown = true; loadEnq(true); loadPhotos(); loadVideos(); loadReviews(); loadDetails(); }
   }
   $("login").onsubmit = async e => {
     e.preventDefault(); $("loginMsg").textContent = "Signing in…";
@@ -123,12 +123,13 @@
   };
 
   // Contact details
-  const fields = [...$("details").elements].filter(f => f.name);
+  const fields = [...$("details").elements].filter(f => f.name), tFields = [...$("teacher").elements].filter(f => f.name);
+  let photo = "";
   async function loadDetails() {
     const { data, error } = await sb.from("settings").select("*");
     if (error) { $("sMsg").textContent = "Could not load details: " + error.message; return; }
     const m = Object.fromEntries(data.map(x => [x.key, x.value]));
-    fields.forEach(f => f.value = m[f.name] || "");
+    [...fields, ...tFields].forEach(f => f.value = m[f.name] || ""); photo = m.teacher_photo_path || ""; $("t-remove").hidden = !photo;
   }
   $("details").onsubmit = async e => {
     e.preventDefault();
@@ -136,6 +137,33 @@
     const { error } = await sb.from("settings").upsert(fields.map(f => ({ key: f.name, value: f.value.trim() })));
     $("sMsg").textContent = error ? "Not saved: " + error.message : "Details saved. The website now shows them.";
   };
+
+  // About the teacher
+  $("teacher").onsubmit = async e => {
+    e.preventDefault(); const msg = $("tMsg"), rows = tFields.map(f => ({ key: f.name, value: f.value.trim() })), file = $("t-photo").files[0], old = photo;
+    msg.textContent = "Saving…";
+    try {
+      let path;
+      if (file) { path = newPath("teacher", "jpg"); ok(await media().upload(path, await shrink(file), { contentType: "image/jpeg" })); rows.push({ key: "teacher_photo", value: urlOf(path) }, { key: "teacher_photo_path", value: path }); }
+      const r = await sb.from("settings").upsert(rows); if (r.error) { await rm(path); throw r.error; }
+      if (path) { photo = path; $("t-photo").value = ""; $("t-remove").hidden = false; await rm(old); }
+      msg.textContent = "Teacher details saved.";
+    } catch (e) { msg.textContent = "Not saved: " + e.message; }
+  };
+  $("t-remove").onclick = act("tMsg", async () => { if (!confirm("Remove the teacher photo?")) return;
+    ok(await sb.from("settings").upsert([{ key: "teacher_photo", value: "" }, { key: "teacher_photo_path", value: "" }])); const old = photo; photo = ""; $("t-remove").hidden = true; await rm(old); $("tMsg").textContent = "Photo removed."; });
+
+  // Reviews
+  async function loadReviews() {
+    const { data, error } = await sb.from("reviews").select("*").order("created_at", { ascending: false });
+    if (error) { $("rMsg").textContent = "Could not load reviews: " + error.message; return; }
+    $("rList").replaceChildren(...data.map(r => el("div", { className: "item" }, [el("div", { className: "nm", textContent: `${r.name}, ${r.rating} out of 5` }, [el("small", { textContent: r.text })]),
+      el("button", { className: "d", textContent: "Delete", onclick: act("rMsg", async () => { if (!confirm("Delete this review?")) return; ok(await sb.from("reviews").delete().eq("id", r.id)); loadReviews(); }) })])));
+  }
+  $("addReview").onclick = act("rMsg", async () => {
+    const name = $("rName").value.trim(), text = $("rText").value.trim();
+    if (!name || !text) { $("rMsg").textContent = "Enter the student’s name and review."; return; }
+    ok(await sb.from("reviews").insert({ name, text, rating: +$("rRating").value })); $("rName").value = $("rText").value = ""; $("rMsg").textContent = "Review added."; loadReviews(); });
 
   // Enquiries
   let page = 0;

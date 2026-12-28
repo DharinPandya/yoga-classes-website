@@ -2,9 +2,10 @@
 
 A plain HTML, CSS and JavaScript site with a Supabase database (project `yoga-classes`). There is nothing to install.
 
-- `index.html`: the website
-- `admin.html`: sign in to see enquiries, add photos and videos, and edit contact details and social links
-- `js/classes.js`: the class descriptions
+- `index.html` and the other `.html` pages: the website, one file per menu item
+- `js/main.js`: the menu, footer, enquiry pop-up and social bar shared by every page
+- `admin.html`: sign in to see enquiries, add photos, videos and reviews, and edit the teacher, contact and social details
+- `js/classes.js`: the class and service descriptions
 
 ## Set up the admin login (once)
 1. In Supabase, open the `yoga-classes` project, then **Authentication > Users > Add user > Create new user**.

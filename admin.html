@@ -76,6 +76,31 @@ button,a.b{display:inline-block;background:#8f4559;color:#fff;border:1px solid #
     <div class="msg" id="vMsg" role="status"></div><div id="vList"></div>
   </section>
 
+  <section class="card">
+    <h2>Student reviews</h2>
+    <p class="hint">Add only real reviews, with the student’s permission. They show on the home page.</p>
+    <div class="row">
+      <div><label for="rName">Student name</label><input id="rName" maxlength="100"></div>
+      <div><label for="rRating">Rating</label><select id="rRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+    </div>
+    <label for="rText">Review</label><textarea id="rText" rows="3" maxlength="1000"></textarea>
+    <p style="margin-top:8px"><button id="addReview">Add review</button></p>
+    <div class="msg" id="rMsg" role="status"></div><div id="rList"></div>
+  </section>
+
+  <form class="card" id="teacher">
+    <h2>About the teacher</h2>
+    <p class="hint">The About page appears in the menu once the name and the introduction are filled in.</p>
+    <div class="row">
+      <div><label for="t-name">Name</label><input id="t-name" name="teacher_name" maxlength="100"></div>
+      <div><label for="t-training">Training and experience, in one line</label><input id="t-training" name="teacher_training" maxlength="300"></div>
+    </div>
+    <label for="t-bio">Introduction</label><textarea id="t-bio" name="teacher_bio" rows="5" maxlength="3000"></textarea>
+    <label for="t-photo">Photo (optional)</label><input id="t-photo" type="file" accept="image/*">
+    <p style="margin-top:12px"><button>Save teacher details</button> <button type="button" class="d" id="t-remove" hidden>Remove photo</button></p>
+    <div class="msg" id="tMsg" role="status"></div>
+  </form>
+
   <form class="card" id="details">
     <h2>Contact details and social links</h2>
     <p class="hint">These show on the website as soon as you save. Leave a box empty if you do not have it yet.</p>
@@ -97,8 +122,8 @@ button,a.b{display:inline-block;background:#8f4559;color:#fff;border:1px solid #
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=5"></script>
-<script src="js/classes.js?v=5"></script>
-<script src="js/admin.js?v=5"></script>
+<script src="js/config.js?v=6"></script>
+<script src="js/classes.js?v=6"></script>
+<script src="js/admin.js?v=6"></script>
 </body>
 </html>
