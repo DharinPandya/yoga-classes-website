@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoga Classes</title>
+<meta name="claude:search" content="Website for a yoga teacher offering individual and group classes. Menus cover yoga, meditation and pranayama, with animated figures, moving photo strips, a breathing timer and an enquiry form, in soft sage, lavender and sky colours.">
+<meta name="description" content="Individual and group yoga classes: Ashtanga Vinyasa, Hatha, Yin, therapeutic, prenatal and postnatal yoga, meditation and pranayama.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Mukta:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home" data-name>Yoga Classes</a>
+  <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Yoga that begins with your breath</h1>
+    <p>Individual and group classes in yoga, meditation and pranayama, taught personally and shaped around you.</p>
+    <p class="actions"><button class="btn" data-enquire>Enquire about a class</button> <a class="link" href="#yoga">See the classes</a></p>
+  </div>
+  <div class="lotus" aria-hidden="true"><svg viewBox="0 0 400 340" id="lotus"></svg></div>
+</section>
+
+<section class="ways" id="classes">
+  <h2>Choose how you learn</h2>
+  <div class="ways-row">
+    <div><h3>Individual classes</h3><p>One teacher, one student. Each session is planned around your body, your goals and your timing.</p><button class="link" data-enquire data-format="Individual">Enquire about individual classes</button></div>
+    <div><h3>Group classes</h3><p>Practise with others in a friendly group. Choices are offered in every posture, so all levels can join.</p><button class="link" data-enquire data-format="Group">Enquire about group classes</button></div>
+    <div><h3>Coaching</h3><p>Focused guidance in one style, such as Ashtanga Vinyasa or pranayama, for a deeper personal practice.</p><button class="link" data-enquire data-format="Coaching">Enquire about coaching</button></div>
+  </div>
+</section>
+
+<div id="groups"></div>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Get in touch</h2>
+    <p>Tell us which class interests you and when you are free.</p>
+    <button class="btn" data-enquire>Send an enquiry</button>
+  </div>
+  <dl id="details"></dl>
+  <div><h3>Connect</h3><ul class="social" id="social"></ul></div>
+</section>
+</main>
+<footer><span data-name>Yoga Classes</span><a href="#home">Back to top</a></footer>
+
+<dialog id="enquiry" aria-labelledby="eq-title">
+  <form id="eq-form">
+    <button type="button" class="close" aria-label="Close enquiry form"><span aria-hidden="true">✕</span></button>
+    <h2 id="eq-title">Which class are you looking for?</h2>
+    <p>Leave your details and we will get back to you.</p>
+    <label for="eq-name">Your name</label><input id="eq-name" name="name" autocomplete="name" maxlength="100" required>
+    <label for="eq-phone">Phone number</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel" minlength="6" maxlength="30" required>
+    <div class="two">
+      <div><label for="eq-class">Class</label><select id="eq-class" name="class"></select></div>
+      <div><label for="eq-format">Type</label><select id="eq-format" name="format"><option>Individual</option><option>Group</option><option>Coaching</option></select></div>
+    </div>
+    <label for="eq-msg">Message (optional)</label><textarea id="eq-msg" name="message" rows="2" maxlength="1000"></textarea>
+    <button class="btn">Send enquiry</button>
+    <p class="status" role="status"></p>
+  </form>
+</dialog>
+<dialog id="viewer" aria-label="Photo"><button type="button" class="close" aria-label="Close photo"><span aria-hidden="true">✕</span></button><img alt=""></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/classes.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
