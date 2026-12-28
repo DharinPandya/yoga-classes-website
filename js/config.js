@@ -1,22 +1,6 @@
-// Your details. Leave a value as "" until you have it, then fill it in.
+// Supabase connection. The publishable key is safe to be public.
+// Contact details, social links and the site name are edited in admin.html.
 window.SITE = {
-  name: "Yoga Classes",
-
-  // Contact
-  phone: "",      // e.g. "+91 98765 43210"
-  email: "",
-  address: "",
-
-  // Social links
-  whatsapp: "",   // number with country code, digits only, e.g. "919876543210"
-  instagram: "",  // full link, e.g. "https://instagram.com/yourname"
-  youtube: "",
-  facebook: "",
-
-  // Enquiry form storage (see supabase/enquiries.sql)
-  supabaseUrl: "",
-  supabaseKey: "", // the publishable key only, never the secret key
-
-  // Set to false to hide the photo spaces that are still empty
-  showEmptyPhotoSpaces: true
+  supabaseUrl: "https://trgacgzaicbbmhvhuivv.supabase.co",
+  supabaseKey: "sb_publishable_fGZYseb_FHxcbC50jTl4dA_XmbTRcy0"
 };

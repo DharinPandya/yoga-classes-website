@@ -1,22 +1,22 @@
 # Yoga classes website
 
-A plain HTML, CSS and JavaScript site. There is nothing to install: open `index.html` or host the folder.
+A plain HTML, CSS and JavaScript site with a Supabase database (project `yoga-classes`). There is nothing to install.
 
-## Add photos
-1. On GitHub, open `photos/` and then the category folder.
-2. Choose **Add file > Upload files**, drop in up to 50 JPG, PNG or WebP photos, and commit to `main`.
+- `index.html`: the website
+- `admin.html`: sign in to see enquiries, add photos and videos, and edit contact details and social links
+- `js/classes.js`: the class descriptions
 
-Any file name works. Photos appear in name order. GitHub then updates `js/photos.js` by itself in about a minute. Working on your own computer? Run `node tools/list-photos.js`.
+## Set up the admin login (once)
+1. In Supabase, open the `yoga-classes` project, then **Authentication > Users > Add user > Create new user**.
+2. Enter your email and a strong password, and tick **Auto Confirm User**.
+3. In **SQL Editor**, run this with your email:
 
-iPhone HEIC photos do not show in most browsers, so save them as JPG first. Resize large photos to about 1200 px wide to keep the site fast.
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'you@example.com';
+```
 
-## Add your details
-Edit `js/config.js`: name, phone, email, address, WhatsApp, Instagram, YouTube and Facebook. To hide empty photo spaces, set `showEmptyPhotoSpaces` to `false`.
+Only people in the `admins` table can see enquiries or change the site.
 
-## Change class text
-Edit `js/classes.js`.
-
-## Enquiry form
-- With Supabase details in `js/config.js`, enquiries are saved to the `enquiries` table. Run `supabase/enquiries.sql` in the project first.
-- With only a WhatsApp number, the form opens WhatsApp with the enquiry written out.
-- With neither, the form tells the visitor that nothing was sent.
+## Limits
+50 photos per category, 50 MB per uploaded video. For longer videos, use YouTube and add the link.

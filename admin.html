@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yoga Classes admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=Mukta:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 Mukta,system-ui,sans-serif;background:#dfeadd;color:#2f3e46;padding:18px}
+.box{max-width:980px;margin:0 auto}
+h1,h2{font-family:Kurale,Georgia,serif;font-weight:400}h1{font-size:30px}h2{font-size:24px;margin-bottom:6px}
+.card{background:#fbfdfb;border-radius:18px;padding:20px;margin:16px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label{display:block;font-weight:500;margin-top:8px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #7f9299;border-radius:10px;font:inherit;color:inherit;background:#fff;margin:3px 0}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;vertical-align:middle;margin-right:6px}
+button,a.b{display:inline-block;background:#8f4559;color:#fff;border:1px solid #8f4559;border-radius:999px;padding:8px 20px;min-height:44px;font:inherit;cursor:pointer;text-decoration:none}
+.g,a.b.g{background:#fff;color:#8f4559}.d{background:#fff;color:#a3261e;border-color:#a3261e}button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #6d8f73;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:190px}.row>button{flex:0 0 auto;min-width:0;margin-bottom:3px}
+.item{display:flex;gap:12px;align-items:center;border:1px solid #cddccb;border-radius:14px;padding:10px 12px;margin:8px 0;flex-wrap:wrap}.item.done{opacity:.6}
+.item .nm{flex:1;min-width:190px;font-weight:500;overflow-wrap:anywhere}.item small{display:block;font-weight:400;color:#52636a;font-size:14px}
+.cv{width:88px;height:62px;object-fit:cover;border-radius:8px;background:#e6e2f1}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.th{position:relative}.th img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#e6e2f1}
+.th div{display:flex;gap:4px;margin-top:4px}.th button{flex:1;padding:4px;font-size:14px}
+.msg{margin:8px 0;white-space:pre-line;font-weight:500}.msg:empty{display:none}.hint{font-size:15px;color:#52636a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+<form id="login" class="card" hidden>
+  <h1>Yoga Classes admin</h1>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+  <p style="margin-top:12px"><button>Sign in</button></p>
+  <div class="msg" id="loginMsg" role="status"></div>
+</form>
+
+<div id="app" hidden>
+  <div class="top"><h1>Yoga Classes admin</h1><div><a class="b g" href="index.html" target="_blank">View website</a> <button class="g" id="logout">Sign out</button></div></div>
+
+  <section class="card">
+    <h2>Enquiries</h2><p class="hint" id="enqN"></p>
+    <div class="msg" id="enqMsg" role="status"></div><div id="enqList"></div>
+    <button class="g" id="enqMore" hidden>Load more</button>
+  </section>
+
+  <section class="card">
+    <h2>Photos</h2>
+    <p class="hint">Choose a category, then select many photos at once. Each category holds up to 50. Photos are resized so the website stays fast.</p>
+    <div class="row">
+      <div><label for="cat">Category</label><select id="cat"></select></div>
+      <div><label for="files">Photos</label><input id="files" type="file" accept="image/*" multiple></div>
+      <button id="upBtn">Upload photos</button>
+    </div>
+    <div class="msg" id="upMsg" role="status"></div><p class="hint" id="count"></p><div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section class="card">
+    <h2>Videos</h2>
+    <p class="hint">Add a YouTube link, an Instagram reel, or upload a video file of up to 50 MB. MP4 works best.</p>
+    <div class="row">
+      <div><label for="vTitle">Title</label><input id="vTitle" maxlength="150"></div>
+      <div><label for="vCat">Category (optional)</label><select id="vCat"></select></div>
+      <div><label for="vKind">Type</label><select id="vKind"><option value="youtube">YouTube link</option><option value="instagram">Instagram reel link</option><option value="upload">Upload a video file</option></select></div>
+    </div>
+    <div class="row">
+      <div id="linkBox"><label for="vLink">Link</label><input id="vLink" inputmode="url"></div>
+      <div id="fileBox" hidden><label for="vFile">Video file</label><input id="vFile" type="file" accept="video/mp4,video/webm,video/quicktime"></div>
+      <button id="addVideo">Add video</button>
+    </div>
+    <div class="msg" id="vMsg" role="status"></div><div id="vList"></div>
+  </section>
+
+  <form class="card" id="details">
+    <h2>Contact details and social links</h2>
+    <p class="hint">These show on the website as soon as you save. Leave a box empty if you do not have it yet.</p>
+    <label for="s-name">Website name</label><input id="s-name" name="name" maxlength="80" placeholder="Yoga Classes">
+    <div class="row">
+      <div><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel"></div>
+      <div><label for="s-whatsapp">WhatsApp number</label><input id="s-whatsapp" name="whatsapp" type="tel"></div>
+      <div><label for="s-email">Email</label><input id="s-email" name="email" type="email"></div>
+    </div>
+    <label for="s-address">Address</label><textarea id="s-address" name="address" rows="2" maxlength="400"></textarea>
+    <div class="row">
+      <div><label for="s-instagram">Instagram link</label><input id="s-instagram" name="instagram" type="url" placeholder="https://"></div>
+      <div><label for="s-youtube">YouTube link</label><input id="s-youtube" name="youtube" type="url" placeholder="https://"></div>
+      <div><label for="s-facebook">Facebook link</label><input id="s-facebook" name="facebook" type="url" placeholder="https://"></div>
+    </div>
+    <label><input id="s-empty" type="checkbox">Show empty photo spaces on the website</label>
+    <p style="margin-top:12px"><button>Save details</button></p>
+    <div class="msg" id="sMsg" role="status"></div>
+  </form>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/classes.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
