@@ -23,6 +23,8 @@
     "deep-relaxation": { t:3600, extra:"waves", poses:[ P(lie), P({ ...lie, c:[80,150] }) ] },
     "guided-meditation": { t:3200, extra:"rings", poses:[ P(seat), P({ ...seat, h:[100,55], s:[100,83] }) ] },
     "pranayama": { t:3200, extra:"air", poses:[ P({ ...seat, e2:[134,106], w2:[106,70] }), P({ ...seat, h:[100,55], s:[100,83], e2:[136,102], w2:[106,67] }) ] },
+    "yoga-philosophy": { t:3400, extra:"book", poses:[ P({ ...seat, e1:[72,112], w1:[80,132], e2:[128,112], w2:[120,132] }), P({ ...seat, h:[100,62], s:[100,87], e1:[71,113], w1:[80,131], e2:[129,113], w2:[120,131] }) ] },
+    "mantra-chanting": { t:3200, extra:"om", poses:[ P({ ...seat, e1:[74,108], w1:[97,104], e2:[126,108], w2:[103,104] }), P({ ...seat, h:[100,55], s:[100,83], e1:[72,105], w1:[97,100], e2:[128,105], w2:[103,100] }) ] },
     "breathing-exercises": { t:3600, extra:"rings", poses:[ P({ ...seat, e1:[72,112], w1:[92,122], e2:[128,112], w2:[108,132] }), P({ ...seat, h:[100,54], s:[100,82], e1:[66,110], w1:[90,118], e2:[134,110], w2:[110,130] }) ] }
   };
   const still = matchMedia("(prefers-reduced-motion:reduce)");
@@ -39,8 +41,9 @@
     f.head.setAttribute("cx", j.h[0]); f.head.setAttribute("cy", j.h[1]);
     if (!extra) return;
     const z = now / 1000;
-    f.ex.innerHTML = extra === "baby" ? "" : [0,1,2].map(m => { const u = (z / 7 + m / 3) % 1, o = (Math.sin(u * Math.PI) * .6).toFixed(2);
+    f.ex.innerHTML = extra === "baby" || extra === "book" ? "" : [0,1,2].map(m => { const u = (z / 7 + m / 3) % 1, o = (Math.sin(u * Math.PI) * .6).toFixed(2);
       if (extra === "rings") return `<circle class="ring" cx="100" cy="106" r="${(48 + u*52).toFixed(1)}" opacity="${o}"/>`;
+      if (extra === "om") { const side = m % 2 ? 1 : -1; return `<text class="om" text-anchor="middle" x="${(100 + side * (42 + u * 26)).toFixed(1)}" y="${(92 - u * 62).toFixed(1)}" font-size="${(18 + u * 14).toFixed(1)}" opacity="${(Math.sin(u * Math.PI)).toFixed(2)}">ॐ</text>`; }
       const y = 138 - u * 80, w = 14;
       return extra === "waves" ? `<path class="ring" opacity="${o}" d="M40 ${y}q15 -${w} 30 0t30 0t30 0t30 0"/>`
         : `<path class="ring" opacity="${o}" d="M${96-u*50} ${66+u*14}q-10 6 -20 0t-20 0M${104+u*50} ${66+u*14}q10 6 20 0t20 0"/>`; }).join("");
@@ -49,6 +52,7 @@
   window.startFigure = (el, slug) => {
     const f = { el, d: S[slug], far: el.querySelector(".far"), near: el.querySelector(".near"), head: el.querySelector(".headc"), ex: el.querySelector(".ex"), on: false };
     if (f.d.extra === "baby") { f.baby = document.createElementNS("http://www.w3.org/2000/svg", "circle"); f.baby.setAttribute("class", "baby"); f.baby.setAttribute("cx", 100); f.baby.setAttribute("cy", 122); f.head.after(f.baby); }
+    if (f.d.extra === "book") f.head.insertAdjacentHTML("afterend", `<path class="book" d="M100 132Q84 122 66 127V148Q84 143 100 153Q116 143 134 148V127Q116 122 100 132ZM100 132V153"/>`);
     draw(f, f.d.t * 1.9); figs.push(f); seen.observe(el);
   };
 

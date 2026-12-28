@@ -8,9 +8,9 @@
 
   // Menu
   const nav = $("#nav"), burger = $(".burger");
-  nav.innerHTML = GROUPS.map(g => `<div class="drop"><button aria-expanded="false">${g.title}<i aria-hidden="true">▾</i></button><ul>
+  nav.innerHTML = GROUPS.map(g => g.menu ? `<a href="#${g.id}">${g.menu}</a>` : `<div class="drop"><button aria-expanded="false">${g.title}<i aria-hidden="true">▾</i></button><ul>
     <li><a href="#${g.id}">All ${g.title.toLowerCase()}</a></li>${g.classes.map(c => `<li><a href="#${idOf(c)}">${c.name}</a></li>`).join("")}</ul></div>`).join("")
-    + `<a href="#classes">Individual and group</a><a href="#videos" id="nav-videos" hidden>Videos</a><a href="#contact">Contact</a><button class="btn" data-enquire>Enquire</button>`;
+    + `<a href="#classes">Ways to learn</a><a href="#videos" id="nav-videos" hidden>Videos</a><a href="#contact">Contact</a><button class="btn" data-enquire>Enquire</button>`;
   const closeDrops = x => $$(".drop>button").forEach(b => b !== x && b.setAttribute("aria-expanded", "false"));
   const closeNav = () => { closeDrops(); nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
   burger.onclick = () => burger.setAttribute("aria-expanded", nav.classList.toggle("open"));
@@ -23,8 +23,8 @@
     <option value="4,0,4,0">Even breath: in 4, out 4</option><option value="4,0,6,0">Longer exhale: in 4, out 6</option><option value="4,4,4,4">Box breath: 4, 4, 4, 4</option></select><button class="btn" id="pace">Start</button></div></div>`;
   $("#groups").innerHTML = GROUPS.map(g => `<section class="group" id="${g.id}"><div class="group-head"><h2>${g.title}</h2><p>${g.intro}</p></div>${g.classes.map(c => `
     <article class="class" id="${idOf(c)}"><div class="class-body"><div class="figure" data-fig="${c.slug}">${figureSVG()}</div><div>
-      <h3>${c.name}</h3><p class="hindi" lang="hi">${c.hindi}</p><p>${c.text}</p><ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>${c.pacer ? pacer : ""}
-      <button class="link" data-enquire data-class="${c.name}">Enquire about ${c.name}</button></div></div><div class="strip-slot" data-strip="${c.slug}"></div></article>`).join("")}</section>`).join("");
+      ${c.solo ? "" : `<h3>${c.name}</h3>`}<p class="hindi" lang="hi">${c.hindi}</p><p>${c.text}</p><ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>${c.pacer ? pacer : ""}
+      <button class="link" data-enquire data-class="${c.name}">Enquire about ${c.name}</button></div></div>${c.limbs ? `<div class="limbs"><h3>The eight limbs of yoga</h3><ol>${LIMBS.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join("")}</ol></div>` : ""}<div class="strip-slot" data-strip="${c.slug}"></div></article>`).join("")}</section>`).join("");
   $$("[data-fig]").forEach(e => startFigure(e, e.dataset.fig));
 
   // Photo strips: 50 spaces each, drifting sideways. Swipe, drag or use the buttons.
